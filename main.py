@@ -13,7 +13,17 @@ def shortest_shortest_path(graph, source):
       (shortest path weight, shortest path number of edges). See test case for example.
     """
     ### TODO
-    pass
+    result = {}
+    frontier = [(0, 0, source)]          # (weight, number of edges, node)
+    while frontier:
+        dist, edges, node = heappop(frontier)
+        if node in result:
+            continue
+        result[node] = (dist, edges) # first time we pop a node, that's its shortest shortest path
+        for neighbor, w in graph[node]:
+            if neighbor not in result:
+                heappush(frontier, (dist + w, edges + 1, neighbor))
+    return result
 
 def bfs_path(graph, source):
     """
@@ -22,7 +32,17 @@ def bfs_path(graph, source):
       that vertex in the shortest path tree.
     """
     ###TODO
-    pass
+    parents = {}
+    visited = set([source])
+    frontier = deque([source])
+    while frontier:
+        node = frontier.popleft()
+        for neighbor in graph[node]:
+            if neighbor not in visited:
+                visited.add(neighbor)
+                parents[neighbor] = node      
+                frontier.append(neighbor)
+    return parents
     
 def get_path(parents, destination):
     """
@@ -31,4 +51,9 @@ def get_path(parents, destination):
       (excluding the destination node itself). See test_get_path for an example.
     """
     ###TODO
-    pass
+    path = ""
+    node = destination
+    while node in parents:                   
+        node = parents[node]
+        path = node + path
+    return path
